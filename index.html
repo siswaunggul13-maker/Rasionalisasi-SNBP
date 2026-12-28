@@ -191,7 +191,7 @@ footer{margin-top:26px;text-align:center}
   <button class="btn small" id="btnDemo" type="button">Contoh Demo</button>
   <button class="btn small" id="btnCover" type="button">Cover</button>
   <button class="btn small" id="btnFull" type="button">⛶ Layar Penuh</button>
-  <button class="btn small" id="btnDownload" type="button">⬇ Unduh HTML</button>
+  <button class="btn small" id="btnDownload" type="button">🔒 ⬇ Unduh HTML</button>
   <button class="btn small danger" id="btnReset" type="button">Reset</button>
   <button class="avatarbtn" id="btnDev" type="button" title="Profil Pengembang" aria-label="Profil Pengembang">
    <span style="font-weight:800;color:var(--blue2);font-size:14px">ZA</span><img src="https://lh3.googleusercontent.com/d/1evnjmMrNf0-B8VAlVrOg3DHlov92WRPM" alt="" style="position:absolute;inset:0">
@@ -418,10 +418,26 @@ footer{margin-top:26px;text-align:center}
   </div>
   <p style="font-size:14px;line-height:1.7;color:var(--mut);margin:0 0 16px">Pengembang media pembelajaran interaktif dan aplikasi edukasi untuk guru dan siswa. Aplikasi Simulasi SNBP 2027 ini dibuat ulang dalam bentuk HTML tunggal agar dapat dijalankan langsung di dalam Eduflix maupun dihosting di GitHub Pages.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
-   <button class="btn primary" id="btnDevDownload" type="button">⬇ Unduh HTML Aplikasi</button>
+   <button class="btn primary" id="btnDevDownload" type="button">🔒 ⬇ Unduh HTML Aplikasi</button>
    <button class="btn" id="btnDevClose" type="button">Tutup</button>
   </div>
   <p style="font-size:12.5px;color:var(--mut);margin:16px 0 0">©2026 Zainal Abidin, S.Pd. — Guru SMAN Unggul Pidie Jaya.</p>
+ </div>
+</div>
+
+<div class="modal" id="modalPin" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+ <div class="modalbox" style="max-width:400px">
+  <h3 id="pinTitle" style="font-size:18px;margin-bottom:8px">🔒 Masukkan PIN Unduhan</h3>
+  <p style="color:var(--mut);line-height:1.65;font-size:14px;margin:0 0 16px">File HTML aplikasi ini dilindungi PIN. Masukkan PIN yang benar untuk mengunduhnya.</p>
+  <form id="pinForm" autocomplete="off">
+   <label class="f" for="pinInput">PIN</label>
+   <input class="inp" id="pinInput" type="password" placeholder="Masukkan PIN" autocomplete="off" autocapitalize="none" spellcheck="false">
+   <p id="pinError" class="hidden" style="color:var(--red);font-weight:700;font-size:13.5px;margin:10px 0 0">PIN salah. Unduhan dibatalkan — coba lagi.</p>
+   <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px">
+    <button class="btn" id="btnPinCancel" type="button">Batal</button>
+    <button class="btn primary" id="btnPinSubmit" type="submit">⬇ Unduh</button>
+   </div>
+  </form>
  </div>
 </div>
 
@@ -1089,10 +1105,22 @@ function downloadBlob(content,filename,type){
   return true;
  }catch(e){return false;}
 }
+var DOWNLOAD_PIN="2026za";
 function downloadApp(){
  var html="<!doctype html>\n"+document.documentElement.outerHTML;
  if(downloadBlob(html,"index.html"))toast("File index.html diunduh — siap diupload ke GitHub Pages.",true);
  else toast("Unduhan diblokir di dalam aplikasi ini. Buka di tab baru lalu coba lagi.");
+}
+function requestDownload(){
+ $("pinInput").value="";
+ $("pinError").classList.add("hidden");
+ $("modalPin").classList.add("open");
+ setTimeout(function(){$("pinInput").focus();},60);
+}
+function closePin(){
+ $("pinInput").value="";
+ $("pinError").classList.add("hidden");
+ $("modalPin").classList.remove("open");
 }
 function downloadReport(){
  var rs=raporStats(), tk=tkaStats();
@@ -1198,8 +1226,20 @@ function init(){
   downloadReport();
   toast("Laporan siap cetak diunduh — buka file-nya di browser lalu Cetak / Simpan sebagai PDF.",true);
  });
- $("btnDownload").addEventListener("click",downloadApp);
- $("btnDevDownload").addEventListener("click",downloadApp);
+ $("btnDownload").addEventListener("click",requestDownload);
+ $("btnDevDownload").addEventListener("click",requestDownload);
+ $("btnPinCancel").addEventListener("click",closePin);
+ $("pinForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if($("pinInput").value===DOWNLOAD_PIN){
+   closePin();
+   $("modalDev").classList.remove("open");
+   downloadApp();
+  }else{
+   $("pinError").classList.remove("hidden");
+   $("pinInput").select();
+  }
+ });
  $("btnFull").addEventListener("click",function(){
   try{
    if(document.fullscreenElement)document.exitFullscreen();
