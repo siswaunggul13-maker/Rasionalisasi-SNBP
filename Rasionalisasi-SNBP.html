@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Eduflix Pak Khai — Kumpulan Karya untuk Pendidikan</title>
+<style>
+:root{
+  --bg:#0a0a0a; --panel:#141414; --panel2:#1c1c1c; --line:#2b2b2b;
+  --text:#f5f5f5; --muted:#a3a3a3; --red:#e50914; --orange:#f97316; --yellow:#facc15;
+  --grad:linear-gradient(92deg,#e50914,#f97316 55%,#facc15);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;min-height:36px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Gerbang pembuka ---------- */
+#gate{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(153,27,27,.55),transparent 65%),radial-gradient(ellipse 60% 45% at 50% 115%,rgba(249,115,22,.22),transparent 60%),#050505;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .55s ease,visibility .55s}
+#gate.closed{opacity:0;visibility:hidden;pointer-events:none}
+#gate .stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#gate .stars i{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+.gate-frame{position:relative;max-width:680px;width:100%;text-align:center;border:1px solid rgba(250,204,21,.45);border-radius:24px;padding:44px 34px 36px;background:rgba(10,10,10,.55);box-shadow:0 0 0 6px rgba(250,204,21,.05),0 30px 80px rgba(0,0,0,.7)}
+.gate-frame>*{animation:rise .7s ease both}
+.gate-frame>*:nth-child(2){animation-delay:.08s}.gate-frame>*:nth-child(3){animation-delay:.16s}
+.gate-frame>*:nth-child(4){animation-delay:.24s}.gate-frame>*:nth-child(5){animation-delay:.32s}
+.gate-frame>*:nth-child(6){animation-delay:.4s}.gate-frame>*:nth-child(7){animation-delay:.48s}
+.gate-frame>*:nth-child(8){animation-delay:.56s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.logo-e{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#f97316,#e50914);color:#fff;font-size:38px;font-weight:900;box-shadow:0 12px 32px rgba(229,9,20,.45)}
+.gate-title{margin:16px 0 2px;font-size:clamp(40px,8vw,62px);font-weight:900;letter-spacing:.04em;line-height:1.02}
+.gate-title .pak{color:var(--yellow)}
+.gate-sub{margin:0;color:#d4d4d4;font-size:clamp(15px,3vw,19px);letter-spacing:.14em;text-transform:uppercase}
+.gate-sep{width:120px;height:3px;border-radius:3px;background:var(--grad);margin:22px auto}
+.gate-welcome{margin:0;font-weight:800;letter-spacing:.22em;font-size:13px;color:var(--yellow)}
+.gate-desc{margin:14px auto 26px;color:#c9c9c9;line-height:1.65;max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;transition:transform .15s,filter .15s,background .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 26px rgba(229,9,20,.4)}
+.btn-dark{background:#262626;color:#eee;border:1px solid #3a3a3a}
+.btn-gate{font-size:18px;padding:14px 42px}
+.gate-hint{margin:16px 0 0;color:#8a8a8a;font-size:13px}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:90;background:rgba(8,8,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;text-align:left;padding:4px;border-radius:12px;margin-right:auto}
+.brand .logo-e{width:44px;height:44px;font-size:26px;border-radius:11px;flex:none}
+.brand-name{font-size:21px;font-weight:900;letter-spacing:.03em;line-height:1.05}
+.brand-name .pak{color:var(--yellow)}
+.brand-sub{color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill-btn{display:inline-flex;align-items:center;gap:7px;background:#1f1f1f;border:1px solid #383838;color:#f0f0f0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.pill-btn:hover{background:#2a2a2a}
+.pill-btn .spin{display:inline-block}
+.pill-btn.spinning .spin{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dev-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--orange);padding:0;overflow:hidden;background:linear-gradient(135deg,#f97316,#e50914);color:#fff;font-weight:800;flex:none}
+.dev-btn img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;padding:44px 0 8px}
+.badge-live{display:inline-flex;align-items:center;gap:8px;background:rgba(229,9,20,.14);border:1px solid rgba(229,9,20,.5);color:#fca5a5;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600}
+.sheet-status{display:flex;align-items:center;gap:7px;width:fit-content;max-width:100%;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid #333;color:#d4d4d4;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;line-height:1.35}
+.sheet-status.online{color:#86efac;border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.1)}
+.sheet-status.error{color:#fca5a5;border-color:rgba(229,9,20,.55);background:rgba(229,9,20,.1)}
+.hero h1{margin:18px 0 12px;font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1.08}
+.hero p{margin:0;color:#c9c9c9;line-height:1.7;font-size:16.5px;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 12px;text-align:center}
+.stat b{display:block;font-size:34px;font-weight:900;line-height:1}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+.stat.s-visit b{color:var(--yellow)}
+.stat.s-cat b{color:#f472b6}
+
+/* ---------- Kontrol ---------- */
+.controls{padding:26px 0 6px;display:grid;gap:14px}
+.controls-row{display:grid;grid-template-columns:1fr 230px 260px;gap:12px}
+.search-box{position:relative}
+.search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.search-box input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:13px 18px 13px 46px;font-size:15px}
+.search-box input::placeholder{color:#7d7d7d}
+.select-box select{width:100%;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:12px 16px;font-size:14.5px;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:#e5e5e5;border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600}
+.chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.chip .count{background:rgba(255,255,255,.12);border-radius:999px;padding:1px 8px;font-size:12px}
+.chip.active{color:#fff;border-color:transparent}
+.grid-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 16px}
+.grid-head .showing{color:#d4d4d4;font-weight:600}
+.grid-head .hint{color:var(--yellow);font-size:13.5px;font-weight:600}
+
+/* ---------- Grid & kartu flip ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:44px}
+.card{perspective:1200px;aspect-ratio:3/4.15;cursor:pointer;border-radius:var(--radius)}
+.card:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card:hover .card-face{border-color:#fff3}
+.card-face{position:absolute;inset:0;border-radius:var(--radius);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--cat,#444);background:var(--panel)}
+.card-back{transform:rotateY(180deg);display:flex;flex-direction:column;padding:16px;overflow-y:auto}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 18px 96px;overflow:hidden}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.28),transparent 34%),radial-gradient(circle at 8% 88%,rgba(0,0,0,.35),transparent 42%)}
+.poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 22px)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.poster-play{position:absolute;z-index:2;left:50%;top:42%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(229,9,20,.92);border:2px solid rgba(255,255,255,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:4px;box-shadow:0 14px 34px rgba(0,0,0,.55);pointer-events:none}
+.poster .p-icon{position:relative;z-index:1;font-size:74px;line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.poster .p-title{position:relative;z-index:1;margin:16px 0 0;font-size:clamp(19px,2vw,25px);font-weight:900;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.poster .p-topic{position:relative;z-index:1;margin-top:9px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:600}
+.card-badges{position:absolute;top:10px;left:10px;right:10px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.badge{background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.top{background:linear-gradient(92deg,#ea580c,#f97316);border-color:transparent}
+.badge-col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:34px 15px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88) 45%)}
+.cat-chip{display:inline-block;color:#fff;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700}
+.card-foot h3{margin:8px 0 4px;font-size:16.5px;line-height:1.3}
+.card-foot .topic{color:#d4d4d4;font-size:13px}
+.back-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.back-head .visits{color:var(--yellow);font-size:13px;font-weight:700;white-space:nowrap}
+.card-back h3{margin:12px 0 10px;font-size:19px;line-height:1.3}
+.meta-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.meta-chip{background:#262626;border:1px solid #3a3a3a;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.card-back .desc{color:#cfcfcf;line-height:1.6;font-size:14px;margin:0 0 16px;flex:1;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.back-actions{display:grid;gap:9px}
+.back-actions .btn{width:100%}
+.back-actions .btn-inside{padding:8px 12px;font-size:13px}
+.link-domain{color:#a7f3d0;font-size:12.5px;font-weight:700;margin:-6px 0 12px;word-break:break-all;line-height:1.45}
+.link-domain.empty,.link-domain.invalid{color:#fca5a5}
+.mini-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mini-btn{background:#262626;border:1px solid #3a3a3a;color:#eee;border-radius:12px;padding:9px 4px;font-size:13px;font-weight:700}
+.mini-btn:hover{background:#333}
+.skeleton{aspect-ratio:3/4.15;border-radius:var(--radius);background:linear-gradient(100deg,#161616 40%,#232323 50%,#161616 60%);background-size:220% 100%;animation:shimmer 1.1s linear infinite;border:1px solid var(--line)}
+@keyframes shimmer{to{background-position:-120% 0}}
+.empty{grid-column:1/-1;text-align:center;padding:64px 20px;border:1px dashed #3a3a3a;border-radius:20px}
+.empty .e-icon{width:84px;height:84px;margin:0 auto 18px;border:2px dashed #525252;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px}
+.empty h3{margin:0 0 8px;font-size:22px}
+.empty p{margin:0 auto 22px;color:var(--muted);max-width:420px;line-height:1.6}
+
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:13.5px}
+.footer-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.7}
+footer b{color:#e5e5e5}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:var(--panel);border:1px solid #333;border-radius:22px;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;padding:28px 26px;position:relative;animation:rise .35s ease both}
+.modal-box.wide{max-width:880px}
+.modal-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #3a3a3a;background:#222;color:#fff;font-size:17px;z-index:2}
+.modal h2{margin:0 40px 6px 0;font-size:23px}
+.modal .sub{color:var(--muted);margin:0 0 20px;line-height:1.6;font-size:14.5px}
+.qr-wrap{background:#fff;border-radius:16px;padding:16px;width:fit-content;margin:0 auto 18px}
+.qr-wrap img,.qr-wrap canvas{display:block}
+.qr-title{text-align:center;font-size:18px;font-weight:800;margin:0 0 8px}
+.qr-meta{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.url-box{width:100%;background:#0f0f0f;border:1px solid var(--line);border-radius:12px;color:#d4d4d4;padding:12px 14px;font-size:13px;margin-bottom:14px;word-break:break-all}
+.modal-actions{display:grid;gap:10px}
+.modal-actions .btn{width:100%;padding:13px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:7px;color:#e5e5e5}
+.field input,.field select,.field textarea{width:100%;background:#0f0f0f;border:1px solid #333;border-radius:12px;color:var(--text);padding:12px 14px;font-size:14.5px}
+.field textarea{min-height:84px;resize:vertical;line-height:1.55}
+.pass-wrap{position:relative}
+.pass-wrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:17px;width:40px;height:40px}
+.lock-icon{width:58px;height:58px;border-radius:16px;background:rgba(229,9,20,.15);border:1px solid rgba(229,9,20,.5);display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:16px}
+.form-error{display:none;background:rgba(229,9,20,.13);border:1px solid rgba(229,9,20,.55);color:#fca5a5;border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:14px;line-height:1.5}
+.warn-box{background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.5);color:#fde68a;border-radius:12px;padding:12px 15px;font-size:14px;line-height:1.6;margin-bottom:16px}
+
+/* Modal tautan aplikasi web (cadangan popup-blocker + opsi iframe) */
+.link-modal-box{max-width:920px}
+#linkModal.runner{padding:10px}
+#linkModal.runner .link-modal-box{max-width:min(1320px,97vw);width:100%;max-height:96vh;padding:20px 20px 16px}
+.link-actions{display:grid;grid-template-columns:1.2fr 1fr 1.2fr .8fr;gap:10px;margin-bottom:14px}
+.link-actions .btn{padding:13px 10px}
+.app-frame-wrap{display:none;position:relative;width:100%;height:min(68vh,720px);background:#fff;border-radius:16px;overflow:hidden;border:1px solid #333}
+#linkModal.runner .app-frame-wrap{height:min(74vh,860px)}
+.app-frame-wrap.show{display:block}
+.app-frame-wrap iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.app-frame-wrap:fullscreen{height:100%;border-radius:0}
+.frame-loading{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#111;color:#e5e5e5;text-align:center;padding:24px;font-weight:700;line-height:1.6}
+.frame-loading.show{display:flex}
+.frame-loading .spinner{width:46px;height:46px;border-radius:50%;border:5px solid #333;border-top-color:var(--red);animation:spin .8s linear infinite}
+.frame-loading small{color:var(--muted);font-weight:600;max-width:460px}
+@media(max-width:760px){.link-actions{grid-template-columns:1fr 1fr}.app-frame-wrap{height:62vh}#linkModal.runner .app-frame-wrap{height:70vh}#linkModal.runner .link-modal-box{padding:16px 12px 12px}}
+@media(max-width:480px){.link-actions{grid-template-columns:1fr}}
+
+/* Pemutar video */
+.video-box{max-width:980px}
+.video-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid #333}
+.video-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.video-actions .btn{padding:13px}
+@media(max-width:560px){.video-actions{grid-template-columns:1fr}}
+
+/* Detail */
+.detail-grid{display:grid;grid-template-columns:300px 1fr;gap:26px}
+.detail-poster{position:relative;border-radius:var(--radius);overflow:hidden;border:2px solid var(--cat,#444);aspect-ratio:3/4.15}
+.detail-poster .poster{padding:52px 16px 40px}
+.detail-info h2{font-size:clamp(24px,4vw,34px);margin:12px 0 12px;line-height:1.2}
+.detail-info .desc{color:#d6d6d6;line-height:1.75;margin:0 0 20px}
+.detail-qr{display:flex;gap:16px;align-items:center;background:#101010;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.detail-qr .qr-wrap{margin:0;padding:9px;border-radius:12px;flex:none}
+.detail-qr b{display:block;margin-bottom:5px}
+.detail-qr span{color:var(--muted);font-size:13.5px;line-height:1.55}
+.detail-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:16px}
+.detail-actions .btn{padding:13px}
+.gallery-link{display:inline-flex;align-items:center;min-height:36px;color:var(--yellow);font-weight:700;text-decoration:none}
+.gallery-link:hover{text-decoration:underline}
+
+/* Admin */
+.admin-tools{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.admin-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.admin-grid>div{min-width:0}
+.detail-grid>div{min-width:0}
+.admin-grid h3{margin:0 0 14px;font-size:17px}
+.admin-row{display:flex;align-items:center;gap:10px;background:#101010;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px}
+.admin-row .grow{flex:1;min-width:0}
+.admin-row b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-row span{color:var(--muted);font-size:12.5px}
+.icon-btn{width:38px;height:38px;flex:none;border-radius:10px;border:1px solid #3a3a3a;background:#222;color:#eee;font-size:15px}
+.icon-btn:hover{background:#2e2e2e}
+.icon-btn.danger{border-color:rgba(229,9,20,.6);color:#fca5a5}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-hint{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:7px}
+.field-hint code{color:#fde68a;background:#1f1f1f;border-radius:5px;padding:1px 5px}
+.mode-label{display:inline-block;background:#1f1f1f;border:1px solid #3a3a3a;border-radius:999px;padding:4px 13px;font-size:12.5px;color:#d4d4d4;margin-bottom:16px}
+.sites-guide{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.45);border-radius:16px;padding:16px 18px;margin-bottom:20px;line-height:1.65;font-size:14px;color:#d6d6d6}
+.sites-guide h3{margin:0 0 8px;font-size:16px;color:#86efac}
+.sites-guide ol{margin:0;padding-left:20px}
+.sites-guide code{color:#fde68a;background:#1f1f1f;border-radius:5px;padding:1px 5px;word-break:break-all}
+
+/* Profil pengembang */
+.dev-head{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.dev-photo{width:92px;height:92px;border-radius:20px;object-fit:cover;border:2px solid var(--orange);flex:none;background:#222}
+.dev-head h2{margin:0 0 4px}
+.dev-head p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+.dev-school{display:flex;gap:14px;align-items:center;background:#101010;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.dev-school img{width:56px;height:56px;object-fit:contain;flex:none}
+.dev-school b{display:block}
+.dev-school span{color:var(--muted);font-size:13.5px;line-height:1.55}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);z-index:300;background:#1f1f1f;border:1px solid #454545;color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14.5px;box-shadow:0 16px 40px rgba(0,0,0,.6);opacity:0;transition:.35s;max-width:92vw;text-align:center;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.controls-row{grid-template-columns:1fr 200px 220px}}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:30px;gap:22px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card{aspect-ratio:3/4.65}
+  .skeleton{aspect-ratio:3/4.65}
+  .controls-row{grid-template-columns:1fr 1fr}
+  .search-box{grid-column:1/-1}
+  .detail-grid,.admin-grid{grid-template-columns:1fr}
+  .detail-poster{max-width:280px;margin:0 auto;width:100%}
+  .brand-sub{display:none}
+  .hide-sm{display:none}
+  .brand-name{font-size:17px}
+  .pill-btn{padding:8px 13px;font-size:13.5px}
+  .poster .p-icon{font-size:52px}
+  .poster{padding:48px 12px 92px}
+  .card-foot h3{font-size:14.5px}
+  .mini-btn{font-size:11.5px;padding:7px 2px}
+  .card-back{padding:12px}
+  .card-back h3{font-size:15.5px;margin:8px 0 7px}
+  .meta-chips{margin-bottom:8px;gap:5px;flex-wrap:nowrap;overflow:hidden}
+  .meta-chip{font-size:11px;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-back .desc{font-size:12.5px;line-height:1.45;margin-bottom:8px;-webkit-line-clamp:3}
+  .link-domain{font-size:11.5px;margin:-2px 0 8px}
+  .back-actions .btn-inside{padding:7px 8px;font-size:12px}
+  .back-actions{gap:7px}
+  .back-actions .btn{padding:8px 10px;font-size:13.5px}
+  .form-2col{grid-template-columns:1fr}
+  .admin-row{flex-wrap:wrap}
+  .admin-row .grow{flex:1 1 100%}
+  .admin-row b{white-space:normal}
+  .gate-frame{padding:34px 20px 28px}
+  .stat b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- Gerbang pembuka -->
+<div id="gate" role="dialog" aria-label="Gerbang pembuka Eduflix Pak Khai">
+  <div class="stars" id="gateStars" aria-hidden="true"></div>
+  <div class="gate-frame">
+    <div><span class="logo-e">E</span></div>
+    <h1 class="gate-title"><span class="grad-text">EDUFLIX</span> <span class="pak">PAK KHAI</span></h1>
+    <p class="gate-sub">Kumpulan Karya untuk Pendidikan</p>
+    <div class="gate-sep"></div>
+    <p class="gate-welcome">SELAMAT DATANG DI PANGGUNG KARYA</p>
+    <p class="gate-desc">Temukan gamifikasi, media pembelajaran interaktif, komik digital, materi AN-TKA, kurikulum, hingga perangkat administrasi sekolah dalam satu panggung.</p>
+    <div><button class="btn btn-red btn-gate" id="btnEnter" type="button">▶ Mari Masuk</button></div>
+    <p class="gate-hint">Klik untuk membuka gerbang katalog poster interaktif</p>
+  </div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <button class="brand" id="brandBtn" type="button" aria-label="Eduflix Pak Khai — kembali ke atas">
+      <span class="logo-e">E</span>
+      <span>
+        <span class="brand-name"><span class="grad-text">EDUFLIX</span> <span class="pak">PAK KHAI</span></span><br>
+        <span class="brand-sub">Kumpulan Karya untuk Pendidikan</span>
+      </span>
+    </button>
+    <div class="header-actions">
+      <button class="pill-btn" id="btnGate" type="button">✦ Gerbang</button>
+      <button class="pill-btn" id="btnRefresh" type="button" title="Muat Ulang Data Terbaru"><span class="spin">⟳</span><span class="hide-sm"> Muat Ulang Data Terbaru</span></button>
+      <button class="pill-btn" id="btnAdmin" type="button">🔒 Admin</button>
+      <button class="dev-btn" id="btnDev" type="button" title="Profil Pengembang" aria-label="Profil Pengembang">
+        <img src="https://lh3.googleusercontent.com/d/1evnjmMrNf0-B8VAlVrOg3DHlov92WRPM" alt="Foto Zainal Abidin, S.Pd." onerror="this.remove()">
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge-live">● Katalog Poster Interaktif • Klik Kartu untuk Membuka Link</span>
+      <div class="sheet-status" id="sheetStatus" role="status">● Menyiapkan katalog…</div>
+      <h1>Jelajahi Karya<br><span class="grad-text">Eduflix Pak Khai</span></h1>
+      <p>Temukan gamifikasi, media pembelajaran interaktif, komik digital, materi AN-TKA, kurikulum, hingga perangkat administrasi sekolah dalam satu panggung.</p>
+    </div>
+    <div class="stats" aria-label="Statistik katalog">
+      <div class="stat"><b id="statTotal">0</b><span>Total Karya</span></div>
+      <div class="stat s-visit"><b id="statVisits">0</b><span>Total Kunjungan</span></div>
+      <div class="stat s-cat"><b id="statCats">0</b><span>Kategori</span></div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Pencarian dan filter">
+    <div class="controls-row">
+      <div class="search-box">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="searchInput" placeholder="Cari judul karya, mata pelajaran, atau topik..." aria-label="Cari karya">
+      </div>
+      <div class="select-box">
+        <select id="kelasFilter" aria-label="Filter range kelas">
+          <option value="">🎓 Semua Range Kelas</option>
+        </select>
+      </div>
+      <div class="select-box">
+        <select id="sortSelect" aria-label="Urutan karya">
+          <option value="admin">⭐ Urutan Pilihan Admin</option>
+          <option value="favorit">🔥 Terfavorit (Klik Terbanyak)</option>
+          <option value="terbaru">🕒 Terbaru Diperbarui</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
+  </section>
+
+  <div class="grid-head">
+    <span class="showing" id="showingText">Menampilkan 0 dari 0 karya</span>
+    <span class="hint">✦ Klik/ketuk poster untuk membalik &amp; membuka tautan</span>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span><b>EDUFLIX PAK KHAI</b> — Kumpulan Karya untuk Pendidikan</span>
+    <span>© 2026 <b>Zainal Abidin, S.Pd.</b> — Guru SMA Negeri Unggul Pidie Jaya</span>
+  </div>
+</footer>
+
+<!-- Modal QR / Share -->
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="Bagikan karya">
+  <div class="modal-box">
+    <button class="modal-x" data-close="qrModal" type="button" aria-label="Tutup">×</button>
+    <h2>Bagikan Karya Ini</h2>
+    <p class="sub">Pindai kode QR atau salin tautannya untuk membagikan karya ini.</p>
+    <div class="qr-wrap" id="qrBox"></div>
+    <p class="qr-title" id="qrTitle"></p>
+    <p class="qr-meta" id="qrMeta"></p>
+    <input class="url-box" id="qrUrl" readonly aria-label="Tautan karya">
+    <div class="modal-actions">
+      <button class="btn btn-red" id="qrCopy" type="button">📋 Salin Tautan</button>
+      <button class="btn btn-dark" id="qrOpen" type="button">↗ Buka Karya Langsung</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal detail (deep link) -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Detail karya">
+  <div class="modal-box wide">
+    <button class="modal-x" id="detailClose" type="button" aria-label="Tutup detail">×</button>
+    <div class="detail-grid" id="detailContent"></div>
+  </div>
+</div>
+
+<!-- Modal pemutar video YouTube -->
+<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Pemutar video">
+  <div class="modal-box wide video-box">
+    <button class="modal-x" id="videoClose" type="button" aria-label="Tutup pemutar video">×</button>
+    <h2 id="videoTitle">Video</h2>
+    <p class="sub" id="videoMeta"></p>
+    <div class="video-frame-wrap" id="videoFrameWrap">
+      <iframe id="videoFrame" title="Pemutar video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="video-actions">
+      <button class="btn btn-red" id="videoFullscreen" type="button">⛶ Layar Penuh</button>
+      <a class="btn btn-dark" id="videoExternal" href="#" target="_blank" rel="noopener">↗ Buka di YouTube</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal tautan web aplikasi: cadangan bila tab baru diblokir + opsi buka di dalam aplikasi -->
+<div class="modal" id="linkModal" role="dialog" aria-modal="true" aria-label="Buka aplikasi web">
+  <div class="modal-box link-modal-box">
+    <button class="modal-x" id="linkClose" type="button" aria-label="Tutup">×</button>
+    <h2 id="linkTitle">Buka Aplikasi</h2>
+    <p class="sub" id="linkMessage"></p>
+    <input class="url-box" id="linkUrl" readonly aria-label="Alamat aplikasi web">
+    <div class="link-actions">
+      <a class="btn btn-dark" id="linkOpenTab" href="#" target="_blank" rel="noopener noreferrer">↗ Buka di Tab Baru</a>
+      <button class="btn btn-red" id="linkFullscreen" type="button" style="display:none">⛶ Layar Penuh</button>
+      <button class="btn btn-dark" id="linkOpenInside" type="button">▣ Buka di dalam Aplikasi</button>
+      <button class="btn btn-dark" id="linkCopy" type="button">📋 Salin Link</button>
+    </div>
+    <p class="sub" id="linkFrameNote" style="display:none;margin-bottom:12px">Sebagian situs memblokir tampilan di dalam iframe sehingga area di bawah bisa kosong/blank. Bila itu terjadi, gunakan tombol <b>↗ Buka di Tab Baru</b> di atas — itu cara utama yang paling andal. (Google Sites selalu dibuka di tab baru karena pasti memblokir iframe.)</p>
+    <div class="app-frame-wrap" id="appFrameWrap">
+      <div class="frame-loading" id="frameLoading" role="status"><span class="spinner" aria-hidden="true"></span><span id="frameLoadingText">Memuat aplikasi…</span><small>GitHub Pages kadang perlu beberapa detik pada kunjungan pertama. Bila area ini tetap kosong/blank, gunakan tombol ↗ Buka di Tab Baru di atas.</small></div>
+      <iframe id="appFrame" title="Aplikasi web karya" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" allow="fullscreen; autoplay; clipboard-write; encrypted-media; gyroscope; accelerometer; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Modal login admin -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-label="Login admin">
+  <div class="modal-box">
+    <button class="modal-x" data-close="loginModal" type="button" aria-label="Tutup">×</button>
+    <div class="lock-icon">🔒</div>
+    <h2>Login Admin</h2>
+    <p class="sub">Masuk untuk menambah, mengedit, menghapus, dan mengatur urutan karya Eduflix.</p>
+    <div class="form-error" id="loginError"></div>
+    <form id="loginForm">
+      <div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required></div>
+      <div class="field"><label for="loginPass">Password</label>
+        <div class="pass-wrap"><input id="loginPass" type="password" autocomplete="current-password" required>
+        <button type="button" id="togglePass" aria-label="Tampilkan atau sembunyikan password">👁</button></div>
+      </div>
+      <div class="modal-actions"><button class="btn btn-red" type="submit" id="loginSubmit">🔒 Masuk sebagai Admin</button></div>
+    </form>
+    <p class="sub" id="loginModeNote" style="margin:16px 0 0"></p>
+  </div>
+</div>
+
+<!-- Panel admin -->
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Panel admin">
+  <div class="modal-box wide">
+    <button class="modal-x" data-close="adminModal" type="button" aria-label="Tutup panel admin">×</button>
+    <h2>Panel Admin Eduflix</h2>
+    <p class="sub">Kelola karya: tambah, edit, hapus, atur urutan, dan reset kunjungan.</p>
+    <span class="mode-label" id="adminModeLabel"></span>
+    <div class="warn-box" id="passWarn" style="display:none">⚠ Password awal/kode setup wajib diganti sebelum panel admin dapat dipakai. Isi formulir <b>Ganti Password Admin</b> di bawah ini.</div>
+    <div class="admin-tools">
+      <button class="pill-btn" id="btnAddWork" type="button">＋ Tambah Karya</button>
+      <button class="pill-btn" id="btnResetVisits" type="button">↺ Reset Kunjungan</button>
+      <button class="pill-btn" id="btnExport" type="button">⬇ Ekspor JSON</button>
+      <button class="pill-btn" id="btnImport" type="button">⬆ Impor JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="pill-btn" id="btnLogout" type="button">Keluar</button>
+    </div>
+    <div class="sites-guide">
+      <h3>🐙 Jalankan di dalam Eduflix: Google Sites → HTML → GitHub Pages</h3>
+      <ol>
+        <li><b>Konversi karya menjadi HTML:</b> buat ulang aplikasi Google Sites sebagai file <code>index.html</code> (satu file mandiri bila bisa). Link Google Sites sendiri tidak bisa ditampilkan di dalam Eduflix, tetapi versi HTML-nya bisa.</li>
+        <li><b>Buat repo GitHub:</b> di github.com klik <b>New repository</b>, beri nama misalnya <code>nama-aplikasi</code>, pilih <b>Public</b>, lalu <b>Create repository</b>.</li>
+        <li><b>Upload HTML:</b> klik <b>Add file → Upload files</b>, unggah <code>index.html</code> (dan file pendukungnya bila ada), lalu <b>Commit changes</b>.</li>
+        <li><b>Aktifkan GitHub Pages:</b> buka <b>Settings → Pages</b>, pada <b>Build and deployment</b> pilih <b>Deploy from a branch</b>, branch <b>main</b>, folder <b>/ (root)</b>, lalu <b>Save</b>. Tunggu 1–3 menit.</li>
+        <li><b>Salin link Pages:</b> bentuknya <code>https://username.github.io/nama-repo/</code>. Buka dulu link itu untuk memastikan aplikasinya jalan.</li>
+        <li><b>Tempel di Eduflix:</b> tempel link <code>github.io</code> itu di kolom <code>link_video</code> pada tab <b>Karya</b> di Google Sheet, pastikan <code>aktif</code> = <b>ya</b>, lalu di Eduflix klik <b>⟳ Muat Ulang Data Terbaru</b>.</li>
+        <li><b>Jalankan:</b> balik kartunya — tombol utamanya menjadi <b>▶ Jalankan di Eduflix</b> dan aplikasinya langsung berjalan di dalam Eduflix (ada tombol <b>⛶ Layar Penuh</b> dan <b>↗ Buka di Tab Baru</b>).</li>
+      </ol>
+      <h3 style="margin-top:16px">🌐 Bila tetap memakai link Google Sites</h3>
+      <ol>
+        <li>Buka karya di <b>Google Sites</b>, klik <b>Publish / Publikasikan</b>, salin link <code>sites.google.com/view/nama-situs</code>, atur akses <b>siapa saja yang memiliki link</b>.</li>
+        <li>Tempel link itu di kolom <code>link_video</code> (<code>aktif</code> = <b>ya</b>), klik <b>⟳ Muat Ulang Data Terbaru</b>, lalu <b>↗ Buka Google Sites</b> — terbuka di tab baru karena Google Sites memblokir iframe (tampil blank bila dipaksakan di dalam aplikasi).</li>
+        <li>Jangan memakai link editor <code>sites.google.com/d/.../edit</code>. Link video <b>YouTube</b> tetap diputar di dalam Eduflix seperti biasa.</li>
+      </ol>
+    </div>
+    <div class="admin-grid">
+      <div>
+        <h3>Daftar Karya (<span id="adminCount">0</span>)</h3>
+        <div id="adminList"></div>
+      </div>
+      <div>
+        <h3 id="formTitle">Tambah Karya</h3>
+        <form id="workForm">
+          <input type="hidden" id="fSlugLama">
+          <div class="field"><label for="fJudul">Judul karya *</label><input id="fJudul" required></div>
+          <div class="form-2col">
+            <div class="field"><label for="fKategori">Kategori</label><select id="fKategori"></select></div>
+            <div class="field"><label for="fKelas">Range kelas</label><select id="fKelas"></select></div>
+          </div>
+          <div class="form-2col">
+            <div class="field"><label for="fTopik">Topik / mata pelajaran</label><input id="fTopik"></div>
+            <div class="field"><label for="fUrutan">Urutan tampil</label><input id="fUrutan" type="number" min="1" step="1"></div>
+          </div>
+          <div class="field"><label for="fDeskripsi">Deskripsi</label><textarea id="fDeskripsi"></textarea></div>
+          <div class="field"><label for="fLink">Link GitHub Pages / Google Sites / Video (link_video)</label><input id="fLink" type="text" inputmode="url" autocomplete="off" placeholder="username.github.io/nama-repo/ atau sites.google.com/view/nama-situs">
+            <div class="field-hint">Isi kolom <code>link_video</code> dengan <b>link GitHub Pages</b> (<code>https://username.github.io/nama-repo/</code>) agar aplikasi HTML berjalan <b>di dalam Eduflix</b> lewat tombol <b>▶ Jalankan di Eduflix</b> — alurnya: konversi Google Sites menjadi <code>index.html</code>, upload ke repo GitHub, aktifkan <b>Settings → Pages → Deploy from a branch (main / root)</b>, salin link <code>github.io</code>-nya, tempel di sini. <b>Link Google Sites</b> (<code>sites.google.com/view/...</code>) dibuka di tab baru, <b>YouTube</b> diputar di dalam aplikasi. Tanpa <code>https://</code> ditambah otomatis; typo <code>site.google.com</code> diperbaiki. Setelah mengubah sheet, klik <b>⟳ Muat Ulang Data Terbaru</b>.</div></div>
+          <div class="field"><label for="fPoster">URL poster (opsional — kosongkan untuk poster bawaan)</label><input id="fPoster" type="text" inputmode="url" autocomplete="off" placeholder="https://..."></div>
+          <div class="field"><label for="fIcon">Ikon poster bawaan (emoji)</label><input id="fIcon" maxlength="4" placeholder="🎓"></div>
+          <div class="modal-actions">
+            <button class="btn btn-red" type="submit">💾 Simpan Karya</button>
+            <button class="btn btn-dark" type="button" id="btnCancelEdit">Batal / Kosongkan Formulir</button>
+          </div>
+        </form>
+        <h3 style="margin-top:28px">Ganti Password Admin</h3>
+        <form id="passForm">
+          <div class="field"><label for="pOld">Password lama</label><input id="pOld" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="pNew">Password baru (minimal 6 karakter)</label><input id="pNew" type="password" autocomplete="new-password" required minlength="6"></div>
+          <div class="modal-actions"><button class="btn btn-dark" type="submit">🔑 Ganti Password</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal profil pengembang -->
+<div class="modal" id="devModal" role="dialog" aria-modal="true" aria-label="Profil pengembang">
+  <div class="modal-box">
+    <button class="modal-x" data-close="devModal" type="button" aria-label="Tutup profil">×</button>
+    <div class="dev-head">
+      <img class="dev-photo" src="https://lh3.googleusercontent.com/d/1evnjmMrNf0-B8VAlVrOg3DHlov92WRPM" alt="Foto Zainal Abidin, S.Pd." onerror="this.style.display='none'">
+      <div>
+        <h2>Zainal Abidin, S.Pd.</h2>
+        <p>Pengembang aplikasi • Guru Kimia<br>SMA Negeri Unggul Pidie Jaya, Aceh</p>
+      </div>
+    </div>
+    <div class="dev-school">
+      <img src="https://lh3.googleusercontent.com/d/1xJc-LiTJQa32kQOWw4tiNwWmhJ8VsyWr" alt="Logo SMA Negeri Unggul Pidie Jaya" onerror="this.style.display='none'">
+      <div><b>SMA Negeri Unggul Pidie Jaya</b><span>Kabupaten Pidie Jaya, Aceh — media pembelajaran interaktif dan aplikasi pendidikan untuk guru dan siswa.</span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-red" id="btnDownloadHtml" type="button">🔒 Unduh HTML (Offline)</button>
+    </div>
+    <p class="sub" style="margin:16px 0 0">© 2026 Zainal Abidin, S.Pd. — Guru SMAN Unggul Pidie Jaya. Eduflix Pak Khai adalah katalog karya pendidikan Pak Khai.</p>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-label="Konfirmasi" style="z-index:250">
+  <div class="modal-box" style="max-width:400px">
+    <h2>Konfirmasi</h2>
+    <p class="sub" id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="btn btn-red" id="confirmYes" type="button">Ya, Lanjutkan</button>
+      <button class="btn btn-dark" id="confirmNo" type="button">Batal</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-label="PIN unduhan" style="z-index:260">
+  <div class="modal-box" style="max-width:400px">
+    <button class="modal-x" data-close="pinModal" type="button" aria-label="Tutup">×</button>
+    <h2>🔒 PIN Unduhan</h2>
+    <p class="sub">Masukkan PIN untuk mengunduh file HTML aplikasi ini agar dapat dibuka offline.</p>
+    <form id="pinForm">
+      <div class="field"><label for="pinInput">PIN</label><input id="pinInput" type="password" autocomplete="off" placeholder="Masukkan PIN"></div>
+      <div class="form-error" id="pinError">PIN salah. Unduhan dibatalkan — silakan coba lagi.</div>
+      <div class="modal-actions">
+        <button class="btn btn-red" type="submit">⬇ Unduh</button>
+        <button class="btn btn-dark" type="button" id="pinCancel">Batal</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* QRCode.js (MIT) — dibundel agar QR bekerja offline */
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<script>
+(function(){
+"use strict";
+var CATEGORIES=[
+ {name:"Gamifikasi",color:"#e50914"},
+ {name:"Aplikasi Pendidikan",color:"#2563eb"},
+ {name:"Media Pembelajaran Interaktif",color:"#9333ea"},
+ {name:"Bahasan Kurikulum",color:"#16a34a"},
+ {name:"Galeri Komik Digital",color:"#f97316"},
+ {name:"Administrasi Kepala Sekolah",color:"#ca8a04"},
+ {name:"Administrasi Pengelolaan Sekolah",color:"#0d9488"},
+ {name:"AN-TKA",color:"#db2777"},
+ {name:"Lainnya",color:"#6b7280"}
+];
+var KELAS=["Usia Dini","SD","SMP","SMA","Segala Tingkatan","Umum"];
+var SEED=[
+ {judul:"Simulasi SNBP",kategori:"Aplikasi Pendidikan",kelas:"SMA",topik:"SNBP",icon:"🎓",link:"",poster:"",deskripsi:"Simulasikan peluang masuk PTN lewat jalur SNBP: masukkan nilai rapor semester 1–5, nilai TKA, serta potensi bakat dan minat untuk melihat gambaran kesiapanmu."},
+ {judul:"Kalkulator Trigonometri",kategori:"Media Pembelajaran Interaktif",kelas:"SMA",topik:"Matematika SMA",icon:"📐",link:"",poster:"",deskripsi:"Jelajahi grafik fungsi trigonometri sin, cos, dan tan secara dinamis. Geser parameter dan amati perubahan kurvanya secara langsung."},
+ {judul:"Human Body Anatomy",kategori:"Media Pembelajaran Interaktif",kelas:"Segala Tingkatan",topik:"Biologi, IPA",icon:"🧍",link:"",poster:"",deskripsi:"Eksplorasi anatomi tubuh manusia dalam tampilan 3D interaktif — putar, perbesar, dan kenali organ serta sistem tubuh dari berbagai sudut."},
+ {judul:"English Tenses Laboratory",kategori:"Media Pembelajaran Interaktif",kelas:"Segala Tingkatan",topik:"Bahasa Inggris",icon:"🗣️",link:"",poster:"",deskripsi:"Laboratorium tenses bahasa Inggris lengkap dengan contoh kalimat, pengucapan, dan terjemahan untuk berlatih struktur waktu dengan menyenangkan."},
+ {judul:"Ular Tangga Numerasi SMA",kategori:"Gamifikasi",kelas:"SMA",topik:"Numerasi SMA",icon:"🎲",link:"",poster:"",deskripsi:"Permainan ular tangga dengan soal-soal numerasi selevel TKA yang tampil di papan interaktif (PID). Naik tangga, hindari ular, dan asah numerasimu."},
+ {judul:"Game Pesawat Tempur Matriks SMA",kategori:"Gamifikasi",kelas:"SMA",topik:"Matematika SMA",icon:"✈️",link:"",poster:"",deskripsi:"Belajar operasi matriks lewat game pesawat tempur: jawab soal matriks dengan benar untuk menembak dan melaju ke level berikutnya."},
+ {judul:"Cangguk Syarie",kategori:"Gamifikasi",kelas:"Umum",topik:"Pendidikan Agama Islam",icon:"🕌",link:"https://sites.google.com/view/cangguek-pop",poster:"",deskripsi:"Game tembak bola model Zuma bertema Pendidikan Agama Islam: cocokkan bola-bola berwarna sambil belajar nilai-nilai keislaman."},
+ {judul:"Game Angka Dimangsa Cobra",kategori:"Gamifikasi",kelas:"SD",topik:"Matematika SD",icon:"🐍",link:"",poster:"",deskripsi:"Uji kecepatan berhitung penjumlahan, pengurangan, dan perkalian sebelum angkamu dimangsa cobra. Seru untuk latihan matematika SD."},
+ {judul:"Papan Digital Mewarnai Bagi TK - SD - SLB",kategori:"Aplikasi Pendidikan",kelas:"Usia Dini",topik:"Mewarnai",icon:"🎨",link:"",poster:"",deskripsi:"Papan digital mewarnai untuk anak TK, SD, dan SLB: memadukan warna secara digital dengan cara yang aman, mudah, dan menyenangkan."},
+ {judul:"tabel kali bagi",kategori:"Aplikasi Pendidikan",kelas:"SD",topik:"Matematika SD",icon:"✖️",link:"",poster:"",deskripsi:"Latihan perkalian dan pembagian digital untuk siswa SD dengan tabel kali-bagi interaktif yang membantu menghafal sambil berlatih."}
+];
+var ICONS={"simulasi-snbp":"🎓","kalkulator-trigonometri":"📐","human-body-anatomy":"🧍","english-tenses-laboratory":"🗣️","ular-tangga-numerasi-sma":"🎲","game-pesawat-tempur-matriks-sma":"✈️","cangguk-syarie":"🕌","game-angka-dimangsa-cobra":"🐍","papan-digital-mewarnai-bagi-tk-sd-slb":"🎨","tabel-kali-bagi":"✖️"};
+var LS_KEY="eduflix_pak_khai_v1";
+var ONLINE=!!(window.google&&google.script&&google.script.run);
+var works=[],flipped={},activeCat="",adminToken=null,adminMustChange=false,qrWork=null,detailWork=null,videoWork=null,linkWork=null,loading=true;
+var sheetState=ONLINE?"connecting":"demo";
+var appBaseUrl="";
+var localAuth={user:"admin",passHash:"",changed:false,configured:false};
+
+function hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return "h"+h.toString(36)}
+function slugify(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"karya"}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function catColor(name){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].name===name)return CATEGORIES[i].color;return "#6b7280"}
+function $(id){return document.getElementById(id)}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+/* Normalisasi link karya: kolom link_video berisi link Google Sites hasil
+   Publish (sites.google.com/view/...), link video YouTube, atau link web
+   lain. Tanpa skema ditambah https://, www. diterima, typo site.google.com
+   diperbaiki, link editor Sites (/d/.../edit) ditolak dengan panduan,
+   skema berbahaya (javascript:, data:, dll) ditolak dengan pesan jujur. */
+function normalizeUrl(raw){
+  var s=String(raw==null?"":raw).trim().replace(/^["'<]+|["'>]+$/g,"").trim();
+  if(!s)return{url:"",error:""};
+  /* Bila yang ditempel teks berisi URL di tengah kalimat, ambil URL-nya. */
+  if(/\s/.test(s)){
+    var found=s.match(/(?:https?:\/\/|www\.)[^\s"'<>]+/i)||s.match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s"'<>]*)?/i);
+    if(!found)return{url:"",error:"Link belum lengkap: \""+s+"\" bukan alamat web yang utuh. Tempel link lengkapnya, misalnya https://sites.google.com/view/nama-situs."};
+    s=found[0].replace(/[.,;]+$/,"");
+  }
+  if(/^(?:javascript|data|vbscript|file|blob)\s*:/i.test(s)){
+    return{url:"",error:"Link ditolak: skema \""+s.split(":")[0].toLowerCase()+":\" tidak diizinkan. Isi kolom link_video dengan link https:// video YouTube atau web aplikasi."};
+  }
+  if(/^\/\//.test(s))s="https:"+s;
+  else if(!/^https?:\/\//i.test(s)){
+    if(/^[a-z][a-z0-9+.-]*\s*:/i.test(s)){
+      return{url:"",error:"Link ditolak: hanya link http:// atau https:// yang diterima. Perbaiki isi kolom link_video di Google Sheet."};
+    }
+    s="https://"+s.replace(/^\/+/,"");
+  }
+  try{
+    var u=new URL(s);
+    if(u.protocol!=="http:"&&u.protocol!=="https:")return{url:"",error:"Link ditolak: hanya link http:// atau https:// yang diterima."};
+    if(!u.hostname||(u.hostname.indexOf(".")<0&&u.hostname!=="localhost")){
+      return{url:"",error:"Link belum lengkap: \""+String(raw).trim()+"\" bukan alamat web yang utuh. Tempel link lengkapnya, misalnya https://sites.google.com/view/nama-situs."};
+    }
+    /* Google Sites: perbaiki typo domain yang jelas polanya. */
+    var host=u.hostname.toLowerCase();
+    if(host==="site.google.com"||host==="www.site.google.com"||host==="www.sites.google.com"||((host==="site.google"||host==="sites.google")&&/^\/view\//i.test(u.pathname))){
+      u.hostname="sites.google.com";host="sites.google.com";
+    }
+    if(host==="sites.google.com"){
+      u.protocol="https:";
+      /* Link editor (/d/.../edit) hanya terbuka untuk pemilik — tolak
+         dengan panduan memakai link hasil Publish. */
+      if(/^\/d\//i.test(u.pathname)){
+        return{url:"",error:"Link Google Sites ini masih link editor (sites.google.com/d/.../edit) sehingga tidak terbuka untuk pengunjung. Buka Google Sites > Publish/Publikasikan, atur akses Anyone on the web / siapa saja yang memiliki link, salin link hasil publish berbentuk sites.google.com/view/nama-situs, lalu tempel link itu di kolom link_video (aktif = ya) dan klik Muat Ulang Data Terbaru."};
+      }
+      /* Buang segmen /edit di ujung link publish dan parameter edit,
+         tanpa mengubah path lainnya. */
+      var seg=u.pathname.split("/").filter(function(x){return x!==""});
+      if(seg.length>=3&&seg[seg.length-1].toLowerCase()==="edit"){seg.pop();u.pathname="/"+seg.join("/")}
+      try{u.searchParams.delete("edit")}catch(e2){}
+    }
+    /* GitHub: link repo github.com/user/repo dikonversi ke alamat
+       GitHub Pages-nya; file raw.githubusercontent.com dikonversi ke
+       CDN jsDelivr agar HTML-nya dirender, bukan ditampilkan sebagai
+       teks kode. Link *.github.io dibiarkan apa adanya. */
+    if(host==="github.com"||host==="www.github.com"){
+      var gp=u.pathname.split("/").filter(function(x){return x!==""});
+      if(gp.length>=2&&!/^(settings|marketplace|explore|topics|login|join|features|pricing)$/i.test(gp[0])){
+        var repo=gp[1].replace(/\.git$/i,"");
+        if(repo.toLowerCase()===gp[0].toLowerCase()+".github.io")return{url:"https://"+gp[0].toLowerCase()+".github.io/",error:""};
+        return{url:"https://"+gp[0].toLowerCase()+".github.io/"+repo+"/",error:""};
+      }
+    }
+    if(host==="raw.githubusercontent.com"){
+      var rp=u.pathname.split("/").filter(function(x){return x!==""});
+      if(rp.length>=4)return{url:"https://cdn.jsdelivr.net/gh/"+rp[0]+"/"+rp[1]+"@"+rp[2]+"/"+rp.slice(3).join("/"),error:""};
+    }
+    return{url:u.href,error:""};
+  }catch(e){
+    return{url:"",error:"Link tidak valid: \""+String(raw).trim()+"\". Tempel link lengkap video YouTube atau web aplikasi ke kolom link_video di Google Sheet."};
+  }
+}
+function rawLinkOf(w){
+  /* link_video utama; alias link/link_web/url/tautan diterima bila admin
+     membuat kolom sendiri di sheet. Ambil nilai pertama yang tidak kosong. */
+  var keys=["link_video","linkVideo","link","link_web","linkWeb","url","tautan"];
+  for(var i=0;i<keys.length;i++){
+    var v=w?String(w[keys[i]]==null?"":w[keys[i]]).trim():"";
+    if(v)return v;
+  }
+  return "";
+}
+function normalize(w,i){
+  var raw=rawLinkOf(w),norm=normalizeUrl(raw),link=norm.url;
+  var posterNorm=normalizeUrl(w.poster||"");
+  return{slug:w.slug||slugify(w.judul),judul:w.judul||"",kategori:w.kategori||"Lainnya",kelas:w.kelas||"Umum",topik:w.topik||"",deskripsi:w.deskripsi||"",link:link,link_video:link,link_raw:raw,link_error:w.link_error||norm.error||"",poster:posterNorm.url||"",icon:w.icon||ICONS[w.slug||slugify(w.judul)]||"🎓",urutan:typeof w.urutan==="number"?w.urutan:(parseFloat(w.urutan)||(i+1)),kunjungan:+w.kunjungan||0,diperbarui:w.diperbarui||new Date(2026,0,1+i).toISOString()};
+}
+function isGoogleSitesUrl(url){
+  try{return new URL(String(url||"")).hostname.toLowerCase()==="sites.google.com"}catch(e){return false}
+}
+function isGoogleSites(w){return !!(w&&w.link&&isGoogleSitesUrl(w.link))}
+/* Aplikasi HTML yang dihosting GitHub Pages (*.github.io) — juga
+   raw.githack / jsDelivr gh — boleh di-embed, jadi dijalankan langsung
+   di dalam Eduflix lewat iframe besar. */
+function isGitHubHostedUrl(url){
+  try{
+    var u=new URL(String(url||"")),host=u.hostname.toLowerCase();
+    if(host==="github.io"||/\.github\.io$/.test(host))return true;
+    if(host==="raw.githack.com"||host==="rawcdn.githack.com"||host==="githack.com")return true;
+    if((host==="cdn.jsdelivr.net"||host==="fastly.jsdelivr.net")&&/^\/gh\//i.test(u.pathname))return true;
+    return false;
+  }catch(e){return false}
+}
+function isGitHubHosted(w){return !!(w&&w.link&&isGitHubHostedUrl(w.link))}
+function linkDomain(w){
+  if(!w||!w.link)return "";
+  if(isGoogleSites(w))return "Google Sites";
+  if(isGitHubHosted(w))return "🐙 GitHub Pages • jalan di dalam aplikasi";
+  try{return new URL(w.link).hostname}catch(e){return ""}
+}
+function linkStatusHTML(w){
+  if(w.link_error)return '<div class="link-domain invalid">⚠ Link tidak valid — perbaiki kolom link_video di Google Sheet</div>';
+  if(!w.link)return '<div class="link-domain empty">⚠ Link belum diisi di Google Sheet</div>';
+  if(isGitHubHosted(w))return '<div class="link-domain">'+esc(linkDomain(w))+'</div>';
+  return '<div class="link-domain">🌐 '+esc(linkDomain(w))+'</div>';
+}
+function updateSheetStatus(){
+  var el=$("sheetStatus");if(!el)return;
+  el.className="sheet-status"+(sheetState==="online"?" online":sheetState==="error"?" error":"");
+  if(sheetState==="online")el.textContent="● Terhubung Google Sheet • "+works.length+" karya dari sheet";
+  else if(sheetState==="connecting")el.textContent="● Menghubungkan ke Google Sheet…";
+  else if(sheetState==="error")el.textContent="● Google Sheet belum terhubung • menampilkan data cadangan";
+  else el.textContent="● Mode demo lokal • hubungkan Apps Script untuk memuat dari Google Sheet";
+}
+function youtubeId(url){
+  var u=String(url||"").trim();if(!u)return "";
+  var m=u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/i);
+  return m?m[1]:"";
+}
+function openLabel(w){
+  if(w&&w.link_error)return "⚠ Link Tidak Valid";
+  if(youtubeId(w&&w.link))return "▶ Putar Video";
+  if(isGitHubHosted(w))return "▶ Jalankan di Eduflix";
+  return isGoogleSites(w)?"↗ Buka Google Sites":"↗ Buka Aplikasi";
+}
+function isWebApp(w){return !!(w&&w.link&&!youtubeId(w.link))}
+/* Google Sites memblokir embed iframe (tampil blank), jadi opsi
+   "Buka di dalam Aplikasi" hanya untuk web non-Sites. GitHub Pages
+   tombol utamanya sudah menjalankan di dalam Eduflix, jadi tombol
+   kedua itu tidak ditampilkan lagi untuknya. */
+function canOpenInside(w){return isWebApp(w)&&!isGoogleSites(w)&&!isGitHubHosted(w)}
+function seedWorks(){return SEED.map(normalize)}
+
+function loadLocal(){
+  try{
+    var raw=localStorage.getItem(LS_KEY);
+    if(raw){var d=JSON.parse(raw);if(d.works&&d.works.length){works=d.works.map(normalize)}else{works=seedWorks()}
+      if(d.auth){
+        localAuth=d.auth;
+        if(localAuth.passHash==="h6quw9w"&&!localAuth.changed){
+          localAuth={user:"admin",passHash:"",changed:false,configured:false};
+        }else if(localAuth.passHash){localAuth.configured=true}
+      }
+      adminMustChange=!!localAuth.configured&&!localAuth.changed;return}
+  }catch(e){}
+  works=seedWorks();adminMustChange=false;
+}
+function saveLocal(){
+  if(ONLINE)return;
+  try{localStorage.setItem(LS_KEY,JSON.stringify({works:works,auth:localAuth}))}catch(e){}
+}
+function loadData(done){
+  if(ONLINE){
+    sheetState="connecting";updateSheetStatus();
+    google.script.run.withSuccessHandler(function(url){appBaseUrl=String(url||"");if(detailWork&&$("detailModal").classList.contains("open"))showDetail(detailWork);if(qrWork&&$("qrModal").classList.contains("open"))showQR(qrWork)}).withFailureHandler(function(){}).getAppUrl();
+    google.script.run.withSuccessHandler(function(res){
+      works=((res&&res.works)||[]).map(normalize);
+      sheetState="online";loading=false;render();if(done)done(true);
+    }).withFailureHandler(function(){sheetState="error";loadLocal();loading=false;render();toast("Gagal memuat Google Sheet — menampilkan data cadangan.");if(done)done(false)}).getKarya();
+  }else{sheetState="demo";loadLocal();loading=false;render();if(done)done(true)}
+}
+
+/* ---------- Gerbang ---------- */
+(function stars(){var box=$("gateStars"),html="";for(var i=0;i<90;i++){var s=(Math.random()*2.2+0.8).toFixed(1);html+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(Math.random()*2.8).toFixed(2)+'s"></i>'}box.innerHTML=html})();
+function openGate(){$("gate").classList.remove("closed")}
+function closeGate(){$("gate").classList.add("closed")}
+$("btnEnter").addEventListener("click",closeGate);
+$("btnGate").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});openGate()});
+$("brandBtn").addEventListener("click",function(){
+  $("searchInput").value="";$("kelasFilter").value="";$("sortSelect").value="admin";activeCat="";flipped={};
+  render();window.scrollTo({top:0,behavior:"smooth"});
+});
+$("btnRefresh").addEventListener("click",function(){
+  var b=this;b.classList.add("spinning");loading=true;render();
+  loadData(function(ok){b.classList.remove("spinning");if(ok)toast("Data terbaru berhasil dimuat.")});
+});
+
+/* ---------- Render katalog ---------- */
+function topSlugs(){
+  var sorted=works.filter(function(w){return w.kunjungan>0}).slice().sort(function(a,b){return b.kunjungan-a.kunjungan});
+  var set={};sorted.slice(0,2).forEach(function(w){set[w.slug]=true});return set;
+}
+function posterHTML(w){
+  var c=catColor(w.kategori),yt=youtubeId(w.link);
+  var img=w.poster||(yt?"https://i.ytimg.com/vi/"+yt+"/hqdefault.jpg":"");
+  return '<div class="poster" style="background:linear-gradient(160deg,'+c+' 0%,#1a0505 130%)">'
+    +'<div class="p-icon" aria-hidden="true">'+esc(w.icon||"🎓")+'</div>'
+    +'<div class="p-title">'+esc(w.judul)+'</div>'
+    +(w.topik?'<div class="p-topic">📚 '+esc(w.topik)+'</div>':"")
+    +(img?'<img src="'+esc(img)+'" alt="Poster '+esc(w.judul)+'" loading="lazy" onerror="this.remove()">':"")
+    +(yt?'<span class="poster-play" aria-hidden="true">▶</span>':"")
+    +'</div>';
+}
+function filteredWorks(){
+  var q=$("searchInput").value.trim().toLowerCase(),kelas=$("kelasFilter").value,sort=$("sortSelect").value;
+  var list=works.filter(function(w){
+    if(activeCat&&w.kategori!==activeCat)return false;
+    if(kelas&&w.kelas!==kelas)return false;
+    if(q){var hay=(w.judul+" "+w.topik+" "+w.kategori+" "+w.deskripsi).toLowerCase();if(hay.indexOf(q)<0)return false}
+    return true;
+  });
+  list.sort(function(a,b){
+    if(sort==="favorit")return b.kunjungan-a.kunjungan||a.urutan-b.urutan;
+    if(sort==="terbaru")return String(b.diperbarui).localeCompare(String(a.diperbarui));
+    return a.urutan-b.urutan;
+  });
+  return list;
+}
+function render(){
+  updateSheetStatus();
+  /* statistik */
+  $("statTotal").textContent=works.length;
+  $("statVisits").textContent=works.reduce(function(s,w){return s+w.kunjungan},0);
+  var cats={};works.forEach(function(w){cats[w.kategori]=true});
+  $("statCats").textContent=Object.keys(cats).length;
+  /* chip kategori */
+  var counts={};works.forEach(function(w){counts[w.kategori]=(counts[w.kategori]||0)+1});
+  var chips='<button type="button" class="chip'+(activeCat===""?" active":"")+'" data-cat=""'+(activeCat===""?' style="background:#e50914"':"")+'><span class="dot" style="background:#e50914"></span>Semua<span class="count">'+works.length+'</span></button>';
+  CATEGORIES.forEach(function(c){
+    var on=activeCat===c.name;
+    chips+='<button type="button" class="chip'+(on?" active":"")+'" data-cat="'+esc(c.name)+'"'+(on?' style="background:'+c.color+'"':"")+'><span class="dot" style="background:'+c.color+'"></span>'+esc(c.name)+'<span class="count">'+(counts[c.name]||0)+'</span></button>';
+  });
+  $("catChips").innerHTML=chips;
+  Array.prototype.forEach.call($("catChips").querySelectorAll(".chip"),function(ch){
+    ch.addEventListener("click",function(){activeCat=ch.getAttribute("data-cat");render()});
+  });
+  /* grid */
+  var grid=$("grid");
+  if(loading){grid.innerHTML='<div class="skeleton"></div>'.repeat(8);$("showingText").textContent="Memuat karya...";return}
+  var list=filteredWorks(),tops=topSlugs();
+  $("showingText").textContent="Menampilkan "+list.length+" dari "+works.length+" karya";
+  if(!list.length){
+    grid.innerHTML='<div class="empty"><div class="e-icon">🔍</div><h3>Belum Ada Karya</h3>'
+      +'<p>Tidak ada karya yang cocok dengan pencarian atau filter saat ini. Coba kata kunci lain atau reset filter.</p>'
+      +'<button class="btn btn-red" id="btnResetFilter" type="button">Reset Filter &amp; Pencarian</button></div>';
+    $("btnResetFilter").addEventListener("click",function(){
+      $("searchInput").value="";$("kelasFilter").value="";$("sortSelect").value="admin";activeCat="";render();
+    });
+    return;
+  }
+  grid.innerHTML=list.map(function(w){
+    var c=catColor(w.kategori);
+    return '<article class="card'+(flipped[w.slug]?" flipped":"")+'" data-slug="'+esc(w.slug)+'" tabindex="0" role="button" aria-label="Poster '+esc(w.judul)+' — klik untuk membalik">'
+    +'<div class="card-inner">'
+    +'<div class="card-face" style="--cat:'+c+'">'+posterHTML(w)
+      +'<div class="card-badges"><div class="badge-col"><span class="badge">🎓 '+esc(w.kelas)+'</span>'
+      +(tops[w.slug]?'<span class="badge top">🔥 TOP</span>':"")+'</div>'
+      +'<span class="badge">👁 '+w.kunjungan+'</span></div>'
+      +'<div class="card-foot"><span class="cat-chip" style="background:'+c+'">'+esc(w.kategori)+'</span>'
+      +'<h3>'+esc(w.judul)+'</h3><div class="topic">📚 '+esc(w.topik)+'</div></div>'
+    +'</div>'
+    +'<div class="card-face card-back" style="--cat:'+c+'">'
+      +'<div class="back-head"><span class="cat-chip" style="background:'+c+'">'+esc(w.kategori)+'</span><span class="visits">👁 '+w.kunjungan+'x</span></div>'
+      +'<h3>'+esc(w.judul)+'</h3>'
+      +'<div class="meta-chips"><span class="meta-chip">🎓 '+esc(w.kelas)+'</span><span class="meta-chip">📚 '+esc(w.topik)+'</span></div>'
+      +'<p class="desc">'+esc(w.deskripsi)+'</p>'
+      +linkStatusHTML(w)
+      +'<div class="back-actions">'
+      +(isGoogleSites(w)
+        ?'<a class="btn btn-red act-open act-open-sites" href="'+esc(w.link)+'" target="_blank" rel="noopener noreferrer">'+openLabel(w)+'</a>'
+        :'<button class="btn btn-red act-open" type="button">'+openLabel(w)+'</button>')
+      +(canOpenInside(w)?'<button class="btn btn-dark btn-inside act-inside" type="button">▣ Buka di dalam Aplikasi</button>':"")
+      +'<div class="mini-row">'
+      +'<button class="mini-btn act-copy" type="button">📋 Copy</button>'
+      +'<button class="mini-btn act-qr" type="button">📱 QR/Share</button>'
+      +'<button class="mini-btn act-flip" type="button">↺ Balik</button>'
+      +'</div></div>'
+    +'</div></div></article>';
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll(".card"),function(card){
+    var slug=card.getAttribute("data-slug");
+    function find(){return works.filter(function(w){return w.slug===slug})[0]}
+    card.addEventListener("click",function(e){
+      if(e.target.closest("button,a"))return;
+      flipped[slug]=!flipped[slug];card.classList.toggle("flipped",!!flipped[slug]);
+    });
+    card.addEventListener("keydown",function(e){
+      if(e.target!==card)return;
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();flipped[slug]=!flipped[slug];card.classList.toggle("flipped",!!flipped[slug])}
+    });
+    card.querySelector(".act-flip").addEventListener("click",function(){flipped[slug]=false;card.classList.remove("flipped")});
+    var openEl=card.querySelector(".act-open");
+    if(openEl&&openEl.tagName==="A"){
+      /* Anchor target=_blank membuka Google Sites di tab baru secara
+         native; kunjungan dicatat sesudahnya agar render ulang tidak
+         mengganggu navigasi tab baru. */
+      openEl.addEventListener("click",function(){var w=find();setTimeout(function(){if(w)recordVisit(w)},60)});
+    }else if(openEl){
+      openEl.addEventListener("click",function(){openWork(find())});
+    }
+    var insideBtn=card.querySelector(".act-inside");
+    if(insideBtn)insideBtn.addEventListener("click",function(){openInside(find(),true)});
+    card.querySelector(".act-copy").addEventListener("click",function(){copyWorkLink(find())});
+    card.querySelector(".act-qr").addEventListener("click",function(){showQR(find())});
+  });
+}
+["searchInput","kelasFilter","sortSelect"].forEach(function(id){
+  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+
+/* ---------- Aksi karya ---------- */
+function deepLink(w){return (appBaseUrl||"")+"#/"+w.slug}
+function copyWorkLink(w){
+  if(!w)return;
+  if(w.link_error){toast(w.link_error);return}
+  if(w.link){copyText(w.link,"Link karya disalin.");return}
+  if(appBaseUrl){copyText(deepLink(w),"Tautan karya disalin.");return}
+  toast("Link belum diisi. Isi kolom link_video di Google Sheet dengan link GitHub Pages (username.github.io/nama-repo/, jalan di dalam Eduflix), link Google Sites hasil Publish, atau link video YouTube.");
+}
+function recordVisit(w){
+  w.kunjungan++;saveLocal();render();
+  if(ONLINE){google.script.run.withFailureHandler(function(){}).catatKunjungan(w.slug)}
+}
+/* Membuka tab baru seandal mungkin di dalam gestur pengguna yang sama.
+   window.open tanpa "noopener" agar hasilnya bisa dideteksi (dengan
+   noopener browser mengembalikan null walau tab berhasil dibuka);
+   opener diputus manual sesudahnya. Bila window.open mengembalikan
+   null (popup-blocker, umum di iframe Apps Script), dicoba anchor
+   target=_blank, dan pemanggil tetap menampilkan modal cadangan
+   berisi URL + tombol anchor asli — tidak pernah diam saja. */
+function openInNewTab(url){
+  var win=null;
+  try{win=window.open(url,"_blank")}catch(e){win=null}
+  if(win){try{win.opener=null}catch(e){}return true}
+  var a=document.createElement("a");
+  a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";
+  document.body.appendChild(a);a.click();a.remove();
+  return false;
+}
+function openWork(w){
+  if(!w)return;
+  if(w.link_error){showLinkModal(w,w.link_error);return}
+  if(!w.link){toast("Link karya ini belum diisi di Google Sheet. Isi kolom link_video dengan link Google Sites hasil Publish (sites.google.com/view/...) atau link video YouTube, aktif = ya, lalu klik Muat Ulang Data Terbaru.");return}
+  var yt=youtubeId(w.link);
+  if(yt){recordVisit(w);openVideo(w,yt);return}
+  /* GitHub Pages: jalankan langsung di dalam Eduflix (iframe besar). */
+  if(isGitHubHosted(w)){openInside(w,true);return}
+  /* Web aplikasi: buka tab baru DULU selagi gestur klik masih berlaku,
+     baru catat kunjungan/render. */
+  var opened=openInNewTab(w.link);
+  recordVisit(w);
+  if(!opened){
+    showLinkModal(w,"Tab baru tampaknya diblokir browser (popup-blocker) atau belum muncul. Klik tombol merah di bawah ini untuk membuka aplikasinya, izinkan popup untuk situs ini bila diminta, atau salin linknya.");
+  }
+}
+function showLinkModal(w,message){
+  if(!w)return;linkWork=w;
+  $("linkModal").classList.remove("runner");$("linkFullscreen").style.display="none";
+  $("linkTitle").textContent=w.judul||"Buka Aplikasi";
+  $("linkMessage").textContent=message||"";
+  $("linkUrl").value=w.link||w.link_raw||"";
+  var tab=$("linkOpenTab");
+  tab.href=w.link||"#";
+  tab.textContent=isGoogleSites(w)?"↗ Buka Google Sites":"↗ Buka di Tab Baru";
+  tab.style.display=w.link?"":"none";
+  /* Google Sites tidak pernah ditawarkan dibuka di dalam iframe. */
+  $("linkOpenInside").style.display=canOpenInside(w)?"":"none";
+  resetAppFrame();
+  openModal("linkModal");
+}
+var frameLoadTimer=null,frameLoaded=false;
+function resetAppFrame(){
+  var wrap=$("appFrameWrap"),frame=$("appFrame");
+  wrap.classList.remove("show");$("linkFrameNote").style.display="none";
+  $("frameLoading").classList.remove("show");
+  clearTimeout(frameLoadTimer);frameLoaded=false;
+  frame.removeAttribute("src");frame.src="about:blank";
+}
+function closeLinkModal(){resetAppFrame();linkWork=null;closeModal("linkModal")}
+function openInside(w,countVisit){
+  if(!w)return;
+  if(w.link_error){showLinkModal(w,w.link_error);return}
+  if(!w.link){toast("Link karya ini belum diisi di Google Sheet. Isi kolom link_video terlebih dahulu.");return}
+  if(youtubeId(w.link)){openWork(w);return}
+  if(isGoogleSites(w)){
+    showLinkModal(w,"Google Sites memblokir tampilan di dalam aplikasi lain (iframe tampil blank), jadi karya ini dibuka di tab baru. Klik tombol ↗ Buka Google Sites di bawah ini.");
+    return;
+  }
+  if(countVisit)recordVisit(w);
+  linkWork=w;
+  var gh=isGitHubHosted(w);
+  $("linkModal").classList.toggle("runner",gh);
+  $("linkTitle").textContent=w.judul||"Buka Aplikasi";
+  $("linkMessage").textContent=gh
+    ?"🐙 Aplikasi GitHub Pages ini berjalan langsung di dalam Eduflix. Gunakan ⛶ Layar Penuh untuk tampilan penuh, atau ↗ Buka di Tab Baru bila ingin membukanya terpisah."
+    :"Aplikasi dibuka di dalam Eduflix. Cara utama yang paling andal tetap tombol ↗ Buka di Tab Baru.";
+  $("linkUrl").value=w.link;
+  $("linkOpenTab").href=w.link;$("linkOpenTab").style.display="";
+  $("linkOpenTab").textContent="↗ Buka di Tab Baru";
+  $("linkFullscreen").style.display="";
+  /* Untuk GitHub Pages iframe sudah tampil; tombol buka-di-dalam
+     hanya relevan sebagai pemicu ulang untuk web lain. */
+  $("linkOpenInside").style.display=gh?"none":"";
+  $("linkFrameNote").style.display="block";
+  $("linkFrameNote").innerHTML=gh
+    ?"Bila area aplikasi tetap kosong/blank setelah beberapa detik, klik <b>↗ Buka di Tab Baru</b> di atas. Pastikan link GitHub Pages-nya (<code>username.github.io/nama-repo/</code>) sudah aktif dan terbuka normal di browser."
+    :"Sebagian situs memblokir tampilan di dalam iframe sehingga area di bawah bisa kosong/blank. Bila itu terjadi, gunakan tombol <b>↗ Buka di Tab Baru</b> di atas — itu cara utama yang paling andal. (Google Sites selalu dibuka di tab baru karena pasti memblokir iframe.)";
+  $("appFrameWrap").classList.add("show");
+  frameLoaded=false;clearTimeout(frameLoadTimer);
+  $("frameLoadingText").textContent="Memuat "+(w.judul||"aplikasi")+"…";
+  $("frameLoading").classList.add("show");
+  frameLoadTimer=setTimeout(function(){
+    if(!frameLoaded)$("frameLoadingText").textContent="Masih memuat… bila tetap kosong/blank, klik ↗ Buka di Tab Baru di atas.";
+  },12000);
+  $("appFrame").src=w.link;
+  openModal("linkModal");
+}
+$("linkClose").addEventListener("click",closeLinkModal);
+$("linkCopy").addEventListener("click",function(){copyText($("linkUrl").value,"Link aplikasi disalin.")});
+$("linkOpenInside").addEventListener("click",function(){if(linkWork)openInside(linkWork,false)});
+$("appFrame").addEventListener("load",function(){
+  var src=this.getAttribute("src")||"";
+  if(!src||src==="about:blank")return;
+  frameLoaded=true;clearTimeout(frameLoadTimer);
+  $("frameLoading").classList.remove("show");
+});
+$("linkFullscreen").addEventListener("click",function(){
+  var wrap=$("appFrameWrap"),frame=$("appFrame");
+  var target=wrap.requestFullscreen?wrap:(frame.requestFullscreen?frame:null);
+  if(!target){toast("Layar penuh tidak didukung browser ini — gunakan ↗ Buka di Tab Baru.");return}
+  var result=target.requestFullscreen();
+  if(result&&result.catch)result.catch(function(){toast("Layar penuh tidak dapat dibuka di browser ini — gunakan ↗ Buka di Tab Baru.");});
+});
+function openVideo(w,yt){
+  videoWork=w;
+  $("videoTitle").textContent=w.judul;
+  $("videoMeta").textContent=w.kategori+" • "+w.kelas+(w.topik?" • "+w.topik:"");
+  $("videoExternal").href=w.link;
+  $("videoFrame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(yt)+"?autoplay=1&rel=0";
+  openModal("videoModal");
+}
+function closeVideo(){
+  var frame=$("videoFrame");frame.removeAttribute("src");frame.src="about:blank";
+  videoWork=null;closeModal("videoModal");
+}
+$("videoClose").addEventListener("click",closeVideo);
+$("videoFullscreen").addEventListener("click",function(){
+  var wrap=$("videoFrameWrap"),frame=$("videoFrame");
+  var target=wrap.requestFullscreen?wrap:(frame.requestFullscreen?frame:null);
+  if(!target){toast("Layar penuh tidak didukung browser ini — gunakan tombol layar penuh pada pemutar YouTube.");return}
+  var result=target.requestFullscreen();
+  if(result&&result.catch)result.catch(function(){toast("Layar penuh tidak dapat dibuka di browser ini.");});
+});
+function copyText(text,msg){
+  function done(){toast(msg||"Tautan disalin.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("Gagal menyalin — salin manual: "+text)}
+    ta.remove();
+  }
+}
+function makeQR(el,text,size){
+  el.innerHTML="";
+  if(window.QRCode){try{new QRCode(el,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M});return}catch(e){}}
+  el.innerHTML='<div style="color:#111;font-size:12px;max-width:'+size+'px;word-break:break-all">'+esc(text)+'</div>';
+}
+function shareUrl(w){return w.link||(appBaseUrl?deepLink(w):"")}
+function qrPlaceholder(el,size){
+  el.innerHTML='<div style="width:'+size+'px;min-height:'+size+'px;display:flex;align-items:center;justify-content:center;text-align:center;color:#444;font-size:12.5px;line-height:1.55;padding:12px">QR tersedia setelah link_video diisi (link video YouTube atau link web aplikasi) di Google Sheet atau aplikasi dideploy sebagai Apps Script.</div>';
+}
+function showQR(w){
+  if(!w)return;qrWork=w;
+  var url=shareUrl(w);
+  $("qrTitle").textContent=w.judul;
+  $("qrMeta").textContent=w.kategori+" • "+w.kelas+" • "+w.topik+(w.link?" • "+(isGitHubHosted(w)?linkDomain(w):"🌐 "+linkDomain(w)):w.link_error?" • (link tidak valid — perbaiki kolom link_video)":appBaseUrl?" • (link belum diisi — QR menuju halaman karya ini)":" • (link belum diisi — deploy Apps Script untuk QR bagikan)");
+  $("qrUrl").value=url||(w.link_error?w.link_raw:"link belum diisi di Google Sheet");
+  $("qrOpen").textContent=w.link_error?"⚠ Link Tidak Valid":youtubeId(w.link)?"▶ Putar Video":isGitHubHosted(w)?"▶ Jalankan di Eduflix":isGoogleSites(w)?"↗ Buka Google Sites":"↗ Buka Aplikasi Langsung";
+  if(url)makeQR($("qrBox"),url,210);else qrPlaceholder($("qrBox"),210);
+  openModal("qrModal");
+}
+$("qrCopy").addEventListener("click",function(){copyText($("qrUrl").value,"Tautan karya disalin.")});
+$("qrOpen").addEventListener("click",function(){if(qrWork)openWork(qrWork)});
+
+/* ---------- Detail / deep link ---------- */
+function showDetail(w){
+  if(!w)return;detailWork=w;closeGate();
+  var c=catColor(w.kategori),tops=topSlugs();
+  $("detailContent").innerHTML=
+    '<div class="detail-poster" style="--cat:'+c+'">'+posterHTML(w)
+    +'<div class="card-badges"><div class="badge-col"><span class="badge">🎓 '+esc(w.kelas)+'</span>'
+    +(tops[w.slug]?'<span class="badge top">🔥 TOP</span>':"")+'</div>'
+    +'<span class="badge">👁 '+w.kunjungan+'</span></div></div>'
+    +'<div class="detail-info">'
+    +'<span class="cat-chip" style="background:'+c+'">'+esc(w.kategori)+'</span>'
+    +'<h2>'+esc(w.judul)+'</h2>'
+    +'<div class="meta-chips"><span class="meta-chip">🎓 '+esc(w.kelas)+'</span><span class="meta-chip">📚 '+esc(w.topik)+'</span><span class="meta-chip">👁 '+w.kunjungan+' kunjungan</span></div>'
+    +'<p class="desc">'+esc(w.deskripsi)+'</p>'
+    +'<div class="detail-qr"><div class="qr-wrap" id="detailQr"></div>'
+    +'<div><b>Pindai QR / Bagikan Karya</b><span>'+(shareUrl(w)?"Pindai untuk membuka karya ini, atau salin tautannya untuk dibagikan ke siswa dan rekan guru.":"Isi kolom link_video di Google Sheet (link video YouTube atau link web aplikasi) agar QR bagikan tersedia.")+'</span></div></div>'
+    +linkStatusHTML(w)
+    +'<div class="detail-actions">'
+    +(isGoogleSites(w)
+      ?'<a class="btn btn-red" id="detailOpen" href="'+esc(w.link)+'" target="_blank" rel="noopener noreferrer">↗ Buka Google Sites</a>'
+      :'<button class="btn btn-red" id="detailOpen" type="button">'+(w.link_error?"⚠ Link Tidak Valid":youtubeId(w.link)?"▶ Putar Video Sekarang":isGitHubHosted(w)?"▶ Jalankan di Eduflix":"↗ Buka Aplikasi Sekarang")+'</button>')
+    +'<button class="btn btn-dark" id="detailCopy" type="button">📋 Salin Link</button>'
+    +(canOpenInside(w)?'<button class="btn btn-dark" id="detailInside" type="button" style="grid-column:1/-1">▣ Buka di dalam Aplikasi</button>':"")
+    +'</div>'
+    +'<a class="gallery-link" href="#" id="detailGallery">Lihat Semua Karya di Galeri Eduflix →</a>'
+    +'</div>';
+  if(shareUrl(w))makeQR($("detailQr"),shareUrl(w),104);else qrPlaceholder($("detailQr"),104);
+  if(isGoogleSites(w)){
+    /* Anchor target=_blank: biarkan browser membuka tab baru, catat
+       kunjungan sesudahnya. */
+    $("detailOpen").addEventListener("click",function(){setTimeout(function(){recordVisit(w);showDetailRefresh()},60)});
+  }else{
+    $("detailOpen").addEventListener("click",function(){openWork(w);showDetailRefresh()});
+  }
+  if($("detailInside"))$("detailInside").addEventListener("click",function(){openInside(w,true);showDetailRefresh()});
+  $("detailCopy").addEventListener("click",function(){copyWorkLink(w)});
+  $("detailGallery").addEventListener("click",function(e){e.preventDefault();closeDetail()});
+  openModal("detailModal");
+}
+function showDetailRefresh(){if(detailWork&&$("detailModal").classList.contains("open"))showDetail(detailWork)}
+function closeDetail(){
+  closeModal("detailModal");detailWork=null;
+  if(location.hash.indexOf("#/")===0){history.replaceState(null,"",location.pathname+location.search)}
+}
+$("detailClose").addEventListener("click",closeDetail);
+function checkHash(){
+  var m=location.hash.match(/^#\/(.+)$/);if(!m)return false;
+  var slug=decodeURIComponent(m[1]);
+  var w=works.filter(function(x){return x.slug===slug})[0];
+  if(w){showDetail(w);return true}
+  return false;
+}
+window.addEventListener("hashchange",checkHash);
+
+/* ---------- Modal umum ---------- */
+function openModal(id){$(id).classList.add("open")}
+function closeModal(id){$(id).classList.remove("open")}
+Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){
+  b.addEventListener("click",function(){closeModal(b.getAttribute("data-close"))});
+});
+Array.prototype.forEach.call(document.querySelectorAll(".modal"),function(m){
+  m.addEventListener("click",function(e){
+    if(e.target===m){if(m.id==="detailModal")closeDetail();else if(m.id==="videoModal")closeVideo();else if(m.id==="linkModal")closeLinkModal();else m.classList.remove("open")}
+  });
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")Array.prototype.forEach.call(document.querySelectorAll(".modal.open"),function(m){
+    if(m.id==="detailModal")closeDetail();else if(m.id==="videoModal")closeVideo();else if(m.id==="linkModal")closeLinkModal();else m.classList.remove("open");
+  });
+});
+
+/* ---------- Admin ---------- */
+function fillSelects(){
+  var kf=$("kelasFilter");
+  KELAS.forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;kf.appendChild(o)});
+  $("fKategori").innerHTML=CATEGORIES.map(function(c){return '<option>'+esc(c.name)+'</option>'}).join("");
+  $("fKelas").innerHTML=KELAS.map(function(k){return '<option>'+esc(k)+'</option>'}).join("");
+}
+$("btnAdmin").addEventListener("click",function(){
+  if(adminToken){openAdmin()}
+  else{
+    $("loginError").style.display="none";
+    $("loginSubmit").textContent=(!ONLINE&&!localAuth.configured)?"🔑 Buat Password Admin":"🔒 Masuk sebagai Admin";
+    $("loginModeNote").textContent=ONLINE
+      ?"Mode online: perubahan tersimpan ke Google Sheet (kolom link_video). Login pertama memakai kode setup sekali pakai dari hasil setupDatabaseVideo(), lalu wajib ganti password. Bila spreadsheet masih kosong, jalankan hubungkanSpreadsheetIni() dari Extensions → Apps Script pada spreadsheet tersebut."
+      :localAuth.configured
+        ?"Mode demo lokal: data tersimpan di perangkat ini. Deploy paket Apps Script dan jalankan setupDatabaseVideo() untuk menghubungkan Google Sheet."
+        :"Mode demo lokal pertama kali: username admin, lalu buat password admin sendiri (minimal 6 karakter) untuk perangkat ini.";
+    openModal("loginModal");setTimeout(function(){$("loginUser").focus()},60);
+  }
+});
+$("togglePass").addEventListener("click",function(){
+  var p=$("loginPass");p.type=p.type==="password"?"text":"password";p.focus();
+});
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var u=$("loginUser").value.trim(),p=$("loginPass").value,err=$("loginError");
+  err.style.display="none";
+  if(ONLINE){
+    $("loginSubmit").disabled=true;
+    google.script.run.withSuccessHandler(function(res){
+      $("loginSubmit").disabled=false;
+      if(res&&res.ok){adminToken=res.token;adminMustChange=!!res.mustChange;closeModal("loginModal");openAdmin();toast("Selamat datang, Admin.")}
+      else{err.textContent=(res&&res.message)||"Username atau password salah.";err.style.display="block"}
+    }).withFailureHandler(function(ex){
+      $("loginSubmit").disabled=false;err.textContent="Gagal menghubungi server: "+ex.message;err.style.display="block";
+    }).loginAdmin(u,p);
+  }else if(!localAuth.configured){
+    if(u.toLowerCase()!=="admin"){err.textContent="Username admin lokal adalah admin.";err.style.display="block"}
+    else if(p.length<6){err.textContent="Password admin baru minimal 6 karakter.";err.style.display="block"}
+    else{
+      localAuth={user:"admin",passHash:hash(p),changed:true,configured:true};
+      saveLocal();adminToken="local";adminMustChange=false;
+      closeModal("loginModal");openAdmin();toast("Password admin lokal berhasil dibuat.");
+    }
+  }else{
+    if(u.toLowerCase()===localAuth.user.toLowerCase()&&hash(p)===localAuth.passHash){
+      adminToken="local";adminMustChange=!localAuth.changed;
+      closeModal("loginModal");openAdmin();toast("Selamat datang, Admin.");
+    }else{err.textContent="Username atau password salah.";err.style.display="block"}
+  }
+});
+function guardPasswordChanged(){
+  if(!adminMustChange)return true;
+  toast("Ganti password awal/kode setup terlebih dahulu sebelum memakai panel admin.");
+  setTimeout(function(){$("pOld").focus()},60);
+  return false;
+}
+function openAdmin(){
+  $("adminModeLabel").textContent=ONLINE?"Mode online — terhubung Google Sheet • kolom link_video":"Mode demo lokal — deploy Apps Script untuk Google Sheet";
+  $("passWarn").style.display=adminMustChange?"block":"none";
+  renderAdminList();resetForm();openModal("adminModal");
+}
+function sortedByOrder(){return works.slice().sort(function(a,b){return a.urutan-b.urutan})}
+function renderAdminList(){
+  var list=sortedByOrder();
+  $("adminCount").textContent=list.length;
+  $("adminList").innerHTML=list.map(function(w,i){
+    return '<div class="admin-row"><div class="grow"><b>'+esc(w.judul)+'</b>'
+      +'<span>'+esc(w.kategori)+' • '+esc(w.kelas)+' • 👁 '+w.kunjungan+(w.link_error?" • ⚠ link tidak valid":w.link?" • 🌐 "+esc(linkDomain(w)):" • ⚠ link belum diisi")+'</span></div>'
+      +'<button class="icon-btn" data-act="up" data-slug="'+esc(w.slug)+'" type="button" aria-label="Naikkan urutan" '+(i===0?"disabled":"")+'>↑</button>'
+      +'<button class="icon-btn" data-act="down" data-slug="'+esc(w.slug)+'" type="button" aria-label="Turunkan urutan" '+(i===list.length-1?"disabled":"")+'>↓</button>'
+      +'<button class="icon-btn" data-act="edit" data-slug="'+esc(w.slug)+'" type="button" aria-label="Edit karya">✎</button>'
+      +'<button class="icon-btn danger" data-act="del" data-slug="'+esc(w.slug)+'" type="button" aria-label="Hapus karya">🗑</button></div>';
+  }).join("")||'<p style="color:var(--muted)">Belum ada karya.</p>';
+  Array.prototype.forEach.call($("adminList").querySelectorAll("button[data-act]"),function(b){
+    b.addEventListener("click",function(){
+      var slug=b.getAttribute("data-slug"),act=b.getAttribute("data-act");
+      if(act==="edit")editWork(slug);
+      else if(act==="del")deleteWork(slug);
+      else moveWork(slug,act==="up"?-1:1);
+    });
+  });
+}
+function resetForm(){
+  $("workForm").reset();$("fSlugLama").value="";
+  $("fUrutan").value=works.length+1;$("fIcon").value="🎓";
+  $("formTitle").textContent="Tambah Karya";
+}
+$("btnAddWork").addEventListener("click",function(){resetForm();$("fJudul").focus()});
+$("btnCancelEdit").addEventListener("click",resetForm);
+function editWork(slug){
+  var w=works.filter(function(x){return x.slug===slug})[0];if(!w)return;
+  $("fSlugLama").value=w.slug;$("fJudul").value=w.judul;$("fKategori").value=w.kategori;
+  $("fKelas").value=w.kelas;$("fTopik").value=w.topik;$("fUrutan").value=w.urutan;
+  $("fDeskripsi").value=w.deskripsi;$("fLink").value=w.link||w.link_raw||"";$("fPoster").value=w.poster;$("fIcon").value=w.icon||"🎓";
+  $("formTitle").textContent="Edit Karya";$("fJudul").focus();
+}
+function uniqueSlug(base,except){
+  var s=slugify(base),cand=s,n=2;
+  while(works.some(function(w){return w.slug===cand&&w.slug!==except})){cand=s+"-"+n;n++}
+  return cand;
+}
+function persistOrder(){
+  sortedByOrder().forEach(function(w,i){w.urutan=i+1});
+  saveLocal();
+  if(ONLINE){google.script.run.withFailureHandler(function(ex){toast("Gagal menyimpan urutan: "+ex.message)}).reorderKarya(adminToken,sortedByOrder().map(function(w){return w.slug}))}
+}
+function moveWork(slug,dir){
+  if(!guardPasswordChanged())return;
+  var list=sortedByOrder(),i=list.findIndex(function(w){return w.slug===slug}),j=i+dir;
+  if(i<0||j<0||j>=list.length)return;
+  var t=list[i].urutan;list[i].urutan=list[j].urutan;list[j].urutan=t;
+  persistOrder();render();renderAdminList();
+}
+var confirmCb=null;
+function askConfirm(msg,cb){$("confirmText").textContent=msg;confirmCb=cb;openModal("confirmModal")}
+$("confirmYes").addEventListener("click",function(){closeModal("confirmModal");if(confirmCb)confirmCb();confirmCb=null});
+$("confirmNo").addEventListener("click",function(){closeModal("confirmModal");confirmCb=null});
+function deleteWork(slug){
+  if(!guardPasswordChanged())return;
+  var w=works.filter(function(x){return x.slug===slug})[0];if(!w)return;
+  askConfirm("Hapus karya \""+w.judul+"\"? Tindakan ini tidak dapat dibatalkan.",function(){doDeleteWork(slug)});
+}
+function doDeleteWork(slug){
+  works=works.filter(function(x){return x.slug!==slug});
+  persistOrder();saveLocal();render();renderAdminList();toast("Karya dihapus.");
+  if(ONLINE){google.script.run.withFailureHandler(function(ex){toast("Gagal menghapus di server: "+ex.message)}).deleteKarya(adminToken,slug)}
+}
+$("workForm").addEventListener("submit",function(e){
+  e.preventDefault();if(!guardPasswordChanged())return;
+  var slugLama=$("fSlugLama").value;
+  var data={
+    judul:$("fJudul").value.trim(),kategori:$("fKategori").value,kelas:$("fKelas").value,
+    topik:$("fTopik").value.trim(),deskripsi:$("fDeskripsi").value.trim(),
+    link:$("fLink").value.trim(),link_video:$("fLink").value.trim(),poster:$("fPoster").value.trim(),icon:$("fIcon").value.trim()||"🎓",
+    urutan:parseInt($("fUrutan").value,10)||(works.length+1),
+    diperbarui:new Date().toISOString()
+  };
+  if(!data.judul){toast("Judul karya wajib diisi.");return}
+  var linkNorm=normalizeUrl(data.link_video);
+  if(linkNorm.error){toast(linkNorm.error);$("fLink").focus();return}
+  data.link=linkNorm.url;data.link_video=linkNorm.url;data.link_raw=$("fLink").value.trim();data.link_error="";
+  var posterNorm=normalizeUrl(data.poster);
+  if(posterNorm.error){toast("URL poster tidak valid: "+posterNorm.error);$("fPoster").focus();return}
+  data.poster=posterNorm.url;
+  data.slug=uniqueSlug(data.judul,slugLama||null);
+  var existing=slugLama?works.filter(function(x){return x.slug===slugLama})[0]:null;
+  if(existing){data.kunjungan=existing.kunjungan;Object.assign(existing,data)}
+  else{data.kunjungan=0;works.push(normalize(data,works.length))}
+  persistOrder();saveLocal();render();renderAdminList();resetForm();
+  toast(existing?"Karya diperbarui.":"Karya baru ditambahkan.");
+  if(ONLINE){
+    var payload=Object.assign({},data,{slugLama:slugLama});
+    google.script.run.withFailureHandler(function(ex){toast("Gagal menyimpan ke server: "+ex.message)}).saveKarya(adminToken,payload);
+  }
+});
+$("btnResetVisits").addEventListener("click",function(){if(!guardPasswordChanged())return;
+  askConfirm("Reset semua jumlah kunjungan menjadi 0?",function(){doResetVisits()});
+});
+function doResetVisits(){
+  works.forEach(function(w){w.kunjungan=0});saveLocal();render();renderAdminList();toast("Kunjungan direset.");
+  if(ONLINE){google.script.run.withFailureHandler(function(ex){toast("Gagal reset di server: "+ex.message)}).resetKunjungan(adminToken)}
+}
+$("btnExport").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify({aplikasi:"Eduflix Pak Khai",diekspor:new Date().toISOString(),works:sortedByOrder()},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="eduflix-pak-khai-karya.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Data karya diekspor sebagai JSON.");
+});
+$("btnImport").addEventListener("click",function(){if(guardPasswordChanged())$("importFile").click()});
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var d=JSON.parse(reader.result),arr=Array.isArray(d)?d:d.works;
+      if(!arr||!arr.length)throw new Error("kosong");
+      works=arr.map(normalize);persistOrder();saveLocal();render();renderAdminList();
+      toast("Impor berhasil: "+works.length+" karya.");
+      if(ONLINE)toast("Catatan: impor tersimpan lokal; untuk online, simpan tiap karya dari formulir.");
+    }catch(e){toast("File JSON tidak valid.")}
+  };
+  reader.readAsText(f);this.value="";
+});
+$("passForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var oldP=$("pOld").value,newP=$("pNew").value;
+  if(newP.length<6){toast("Password baru minimal 6 karakter.");return}
+  if(ONLINE){
+    google.script.run.withSuccessHandler(function(res){
+      if(res&&res.ok){adminMustChange=false;$("passWarn").style.display="none";$("passForm").reset();toast("Password admin berhasil diganti.")}
+      else toast((res&&res.message)||"Gagal mengganti password.");
+    }).withFailureHandler(function(ex){toast("Gagal: "+ex.message)}).changePassword(adminToken,oldP,newP);
+  }else{
+    if(hash(oldP)!==localAuth.passHash){toast("Password lama salah.");return}
+    localAuth.passHash=hash(newP);localAuth.changed=true;localAuth.configured=true;adminMustChange=false;
+    saveLocal();$("passWarn").style.display="none";$("passForm").reset();toast("Password admin berhasil diganti.");
+  }
+});
+$("btnLogout").addEventListener("click",function(){
+  adminToken=null;closeModal("adminModal");toast("Anda telah keluar dari panel admin.");
+});
+
+/* ---------- Profil pengembang & unduh ---------- */
+$("btnDev").addEventListener("click",function(){openModal("devModal")});
+var DOWNLOAD_PIN="2026za";
+function downloadHtml(){
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="eduflix-pak-khai.html";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("File HTML diunduh — dapat dibuka offline.");
+}
+$("btnDownloadHtml").addEventListener("click",function(){
+  $("pinInput").value="";$("pinError").style.display="none";
+  openModal("pinModal");
+  setTimeout(function(){$("pinInput").focus()},60);
+});
+$("pinCancel").addEventListener("click",function(){closeModal("pinModal");$("pinInput").value=""});
+$("pinForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if($("pinInput").value===DOWNLOAD_PIN){
+    closeModal("pinModal");$("pinInput").value="";$("pinError").style.display="none";
+    downloadHtml();
+  }else{
+    $("pinError").style.display="block";
+    $("pinInput").value="";$("pinInput").focus();
+    toast("PIN salah — unduhan dibatalkan.");
+  }
+});
+
+/* ---------- Mulai ---------- */
+fillSelects();
+render(); /* skeleton */
+setTimeout(function(){
+  loadData(function(){checkHash()});
+},ONLINE?150:650);
+})();
+</script>
+</body>
+</html>
